@@ -1,0 +1,689 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Onda Bath</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Marketing site for Onda Bath, a bathroom renovation studio in Hyderabad. A pinned hero walks through six weeks of a renovation as you scroll, from a stripped room to a finished bathroom, followed by sections on the team, materials, process, recent projects and a free-visit request form. Cream, forest green and brass palette with serif headlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: pinned scroll-driven hero (6 stages), then alternating cream / green bands, staggered material cards, dark green contact band. */
+:root{
+  --cream:#f4f0e7; --paper:#f8f5ee; --ink:#26251f; --muted:#6f6c61; --line:rgba(38,37,31,.16);
+  --green:#1e5b46; --forest:#1f3d32; --amber:#b9772a; --amber-d:#8d5a1d; --brass:#d9b66a;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --nav-h:64px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  padding-left:0;padding-right:0}
+a{color:inherit}
+img,canvas{max-width:100%}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,p{margin:0}
+@media(min-width:760px){.nw{white-space:nowrap}}
+@media(max-width:759px){br.d{display:none}}
+.serif{font-family:var(--serif)}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);
+  display:flex;align-items:center;color:#f6efe0;transition:background-color .35s ease,color .35s ease,box-shadow .35s ease}
+.nav.solid{background:rgba(244,240,231,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav-in{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:baseline;gap:7px;text-decoration:none}
+.logo b{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:.01em;line-height:1}
+.logo i{font-style:normal;font-size:10px;letter-spacing:.08em;opacity:.65}
+.links{display:flex;align-items:center;gap:30px;font-size:12.5px}
+.links a{text-decoration:none;opacity:.85;transition:opacity .2s}
+.links a:hover{opacity:1}
+.pill{display:inline-block;border-radius:999px;background:var(--amber);color:#fff7e6!important;padding:8px 16px;font-weight:600;font-size:12px;opacity:1!important;transition:background .2s,transform .2s}
+.pill:hover{background:var(--amber-d)}
+@media(max-width:720px){.links a:not(.pill){display:none}.logo b{font-size:26px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:640vh;background:#4b4a45}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#8d8b83,#6c6a63)}
+.scene{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;will-change:opacity;backface-visibility:hidden}
+.scene canvas.l0{opacity:0;transition:opacity .6s ease}
+.scene canvas.l0.ready{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(8,10,8,.42) 0,rgba(8,10,8,0) 130px),linear-gradient(to top,rgba(8,10,8,.72) 0%,rgba(8,10,8,.35) 32%,rgba(8,10,8,0) 58%),linear-gradient(to right,rgba(8,10,8,.35),rgba(8,10,8,0) 55%)}
+.dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 55%,rgba(20,10,0,0) 30%,rgba(10,5,0,.5) 100%)}
+.copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:calc(max(40px,7vh) + env(safe-area-inset-bottom,0px));pointer-events:none}
+.stack{display:grid;max-width:640px}
+.stage{grid-area:1/1;align-self:end;opacity:0;will-change:opacity,transform}
+.stage .tag{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.04em;color:#efe6d2;margin-bottom:18px}
+.stage .tag:before{content:"";width:26px;height:1px;background:currentColor;opacity:.8}
+.hl{font-family:var(--serif);font-weight:500;color:#fbf4e3;font-size:clamp(2.7rem,6.1vw,5.6rem);line-height:.98;letter-spacing:-.012em;text-wrap:balance;text-shadow:0 2px 32px rgba(0,0,0,.45)}
+.stage p.sub{margin-top:20px;max-width:430px;font-size:14px;line-height:1.65;color:#ece3cf;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.cta{display:inline-block;margin-top:22px;pointer-events:auto;text-decoration:none;background:#f6efdf;color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:600;font-size:13px;transition:transform .2s,background .2s}
+.cta:hover{background:#fff;transform:translateY(-1px)}
+.index{position:absolute;right:max(24px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-38%);display:flex;flex-direction:column;gap:14px;z-index:5;list-style:none;margin:0;padding:0}
+.index button{all:unset;cursor:pointer;display:block;text-align:right;color:#f3ead7;opacity:.5;transition:opacity .3s,transform .3s;padding-right:14px;position:relative;font-family:var(--sans)}
+.index button:hover{opacity:.85}
+.index button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.index button:after{content:"";position:absolute;right:0;top:50%;width:2px;height:0;background:var(--brass);transform:translateY(-50%);transition:height .3s}
+.index button.on{opacity:1;transform:translateX(-2px)}
+.index button.on:after{height:24px}
+.index small{display:block;font-size:9px;letter-spacing:.05em;opacity:.8}
+.index span{display:block;font-size:12px;font-weight:600}
+.dots{display:none}
+@media(max-width:820px){
+  .index{display:none}
+  .dots{display:flex;gap:6px;position:absolute;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5}
+  .dots i{flex:1;height:2px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}
+  .dots i b{display:block;height:100%;width:0;background:var(--brass)}
+  .copy{padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.about{background:var(--paper);padding-block:clamp(80px,12vw,170px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:center}
+h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.2vw,4.6rem);line-height:1.02;letter-spacing:-.01em;color:#33322c}
+.about p.lead{margin-top:28px;max-width:500px;color:#55534a;font-size:14.5px}
+.stats{margin-top:46px;max-width:540px;list-style:none;padding:0;border-top:1px solid var(--line)}
+.stats li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.stats b{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;color:#3a3932;white-space:nowrap}
+.shot{display:block;width:100%;border-radius:8px;background:#cfc8b8;aspect-ratio:var(--ar,4/5);box-shadow:0 30px 60px -30px rgba(30,40,30,.45)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.about .shot{max-width:420px}}
+
+.band{background:var(--green);color:#f4ecd9;padding-block:clamp(80px,12vw,160px)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:end}
+.band h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.2vw,4.6rem);line-height:1.02}
+.band p{max-width:330px;font-size:13.5px;color:rgba(244,236,217,.78);justify-self:end;padding-bottom:14px}
+@media(max-width:760px){.band .wrap{grid-template-columns:1fr}.band p{justify-self:start}}
+
+.mats{padding-block:clamp(80px,11vw,150px) clamp(70px,9vw,120px)}
+.mats h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.4rem);color:#3a392f}
+.cards{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.12fr 1fr .88fr;gap:clamp(18px,3vw,44px);align-items:start}
+.card h3{font-family:var(--serif);font-weight:500;font-size:28px;margin-top:16px;color:#3a392f}
+.card p{margin-top:6px;font-size:13px;color:var(--muted);max-width:290px}
+.card:nth-child(2){margin-top:clamp(30px,6vw,90px)}
+.card:nth-child(3){margin-top:clamp(0px,1.5vw,20px)}
+@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.card:nth-child(3){grid-column:1/-1;max-width:260px}}
+
+.how{padding-block:clamp(40px,6vw,80px) clamp(70px,9vw,120px)}
+.how h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,4.8vw,4rem);line-height:1.04;color:#3a392f}
+.steps{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,44px);list-style:none;padding:0}
+.steps li{border-top:1px solid var(--line);padding-top:20px}
+.steps .n{font-family:var(--serif);font-size:30px;line-height:1;color:#3a392f;display:block;margin-bottom:34px}
+.steps h3{font-size:14px;font-weight:700;color:#33322c}
+.steps em{display:block;font-style:normal;font-size:12px;color:var(--amber-d);font-weight:600;margin-top:2px}
+.steps p{margin-top:12px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+.recent{padding-block:clamp(30px,5vw,60px) clamp(90px,12vw,170px)}
+.recent h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.4rem);color:#3a392f}
+.proj{margin-top:clamp(34px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.proj .shot{aspect-ratio:1.18/1;border-radius:10px}
+.proj h3{font-family:var(--serif);font-weight:500;font-size:26px;margin-top:14px;color:#3a392f}
+.proj p{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.proj{grid-template-columns:1fr}}
+.tint-warm{filter:sepia(.85) saturate(1.9) hue-rotate(-14deg) brightness(1.05)}
+.tint-pale{filter:grayscale(.75) brightness(1.3) contrast(.8)}
+
+.visit{background:var(--forest);color:#f4ecd9;padding-top:clamp(90px,11vw,150px)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,8vw,120px);align-items:start}
+.visit h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:1.02}
+.visit .sub{margin-top:26px;max-width:380px;font-size:14px;color:rgba(244,236,217,.82)}
+.contact{margin-top:30px;font-family:var(--serif);font-size:22px;line-height:1.5;color:#f6edd8}
+.contact div{user-select:text}
+form{display:grid;gap:18px}
+label{display:grid;gap:7px;font-size:11.5px;letter-spacing:.03em;color:rgba(244,236,217,.85)}
+label small{opacity:.6}
+input,select,textarea{font:inherit;font-size:14px;color:#f8f1df;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:7px;padding:12px 14px;width:100%;transition:border-color .2s,background .2s}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#d9cfb6 50%),linear-gradient(135deg,#d9cfb6 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+select option{color:#222;background:#f4efe3}
+textarea{min-height:104px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);background:rgba(255,255,255,.1)}
+.err{color:#ffc9a0;font-size:12px;min-height:0}
+input[aria-invalid="true"]{border-color:#ffb27a}
+.send{justify-self:start;border:0;cursor:pointer;background:#f6efdf;color:var(--ink);border-radius:999px;padding:13px 24px;font:600 13px var(--sans);transition:transform .2s,background .2s}
+.send:hover{background:#fff;transform:translateY(-1px)}
+.thanks{padding:22px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.05)}
+.thanks h3{font-family:var(--serif);font-weight:500;font-size:28px;color:#fbf3df}
+.thanks p{margin-top:8px;font-size:13.5px;color:rgba(244,236,217,.82)}
+.thanks small{display:block;margin-top:12px;opacity:.6;font-size:11.5px}
+footer{margin-top:clamp(70px,9vw,120px);border-top:1px solid rgba(255,255,255,.2);padding-block:26px calc(30px + env(safe-area-inset-bottom,0px));font-size:11.5px;color:rgba(244,236,217,.7)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;grid-template-columns:none}
+footer .lf{display:flex;gap:16px;align-items:baseline}
+footer .lf b{font-family:var(--serif);font-size:30px;font-weight:500;color:#f6edd8}
+footer p{max-width:360px;text-align:right}
+@media(max-width:860px){.visit .wrap{grid-template-columns:1fr}footer .wrap{flex-direction:column}footer p{text-align:left}}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-in gut wrap" style="max-width:none">
+    <a class="logo" href="#top" data-go="top"><b>Onda</b><i>Bath</i></a>
+    <div class="links">
+      <a href="#materials" data-go="materials">Materials</a>
+      <a href="#how" data-go="how">How it goes</a>
+      <a href="#recent" data-go="recent">Recent bathrooms</a>
+      <a class="pill" href="#visit" data-go="visit">Free visit</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="A bathroom, week by week">
+  <div class="pin" id="pin">
+    <div class="scene" id="scene" role="img" aria-label="An illustrated bathroom going from a stripped room to a finished bathroom"></div>
+    <div class="shade"></div>
+    <div class="dim" id="dim"></div>
+    <ol class="index" id="index" aria-label="Renovation stages"></ol>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="copy gut"><div class="wrap" style="margin:0"><div class="stack" id="stack"></div></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="gut wrap">
+    <div>
+      <h2 class="big nw rv">Tilers, plumbers<br class="d"> and joiners<br class="d"> on one team.</h2>
+      <p class="lead rv" style="--d:.08s">Onda is a bathroom studio in Hyderabad. The designer who draws your room, the team who lays the stone and the plumber who tests every joint all work for us, not for a subcontractor. You get one schedule and one person to call.</p>
+      <ul class="stats rv" style="--d:.14s">
+        <li><span>Bathrooms finished since 2014</span><b>260</b></li>
+        <li><span>Typical build, from scraped room</span><b>5 weeks</b></li>
+        <li><span>Guarantee against leaks</span><b>12 years</b></li>
+      </ul>
+    </div>
+    <div class="rv" style="--d:.1s"><canvas class="shot" data-crop="250,120,480,600" style="--ar:4/5" role="img" aria-label="Green marble shower behind fluted glass"></canvas></div>
+  </div>
+</section>
+
+<section class="band" id="water">
+  <div class="gut wrap">
+    <h2 class="nw rv">Every joint is<br class="d"> water-tested<br class="d"> before the<br class="d"> stone goes on.</h2>
+    <p class="rv" style="--d:.1s">We fill the shower floor and pressure-test the pipes for 24 hours before a single slab is fixed. If something is going to leak, it leaks on us, not on the ceiling below you.</p>
+  </div>
+</section>
+
+<section class="mats" id="materials">
+  <div class="gut wrap">
+    <h2 class="rv">What your bathroom is made of.</h2>
+    <div class="cards">
+      <article class="card rv"><canvas class="shot" data-crop="690,230,480,600" style="--ar:4/5" aria-label="Travertine bath under the window" role="img"></canvas><h3>Stone</h3><p>Marble and travertine, matched slab to slab so the veins meet at every corner.</p></article>
+      <article class="card rv" style="--d:.1s"><canvas class="shot" data-crop="1180,400,330,440" style="--ar:3/4" aria-label="Fluted oak vanity with twin basins" role="img"></canvas><h3>Oak</h3><p>Fluted oak vanities built in our workshop and sealed against steam.</p></article>
+      <article class="card rv" style="--d:.2s"><canvas class="shot" data-crop="1180,270,300,375" style="--ar:4/5" aria-label="Round mirrors with brass frames and lights" role="img"></canvas><h3>Brass</h3><p>Solid brass taps, rain heads and frames, left unlacquered so they age warmly.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="gut wrap">
+    <h2 class="nw rv">How it goes,<br class="d"> from first visit<br class="d"> to first bath.</h2>
+    <ol class="steps">
+      <li class="rv"><span class="n">1</span><h3>We visit and measure</h3><em>1 hour, free</em><p>A designer comes to your home, measures the room and checks the plumbing.</p></li>
+      <li class="rv" style="--d:.07s"><span class="n">2</span><h3>You get drawings and a price</h3><em>Within 7 days</em><p>A fixed quote, 3D views of the room, and one price for everything.</p></li>
+      <li class="rv" style="--d:.14s"><span class="n">3</span><h3>We strip and waterproof</h3><em>Week 1</em><p>The old bathroom comes out, pipes are re-run and every joint is tested.</p></li>
+      <li class="rv" style="--d:.21s"><span class="n">4</span><h3>We fit, finish and hand over</h3><em>Weeks 2 to 5</em><p>Stone, glass, oak and brass go in, the lights go on, and you get the keys back.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="recent" id="recent">
+  <div class="gut wrap">
+    <h2 class="rv">Recent bathrooms.</h2>
+    <div class="proj">
+      <article class="rv"><canvas class="shot" data-crop="200,120,1000,700" role="img" aria-label="Jubilee Hills bathroom"></canvas><h3>Jubilee Hills</h3><p>Green marble and oak, 95 sq ft</p></article>
+      <article class="rv" style="--d:.1s"><canvas class="shot tint-warm" data-crop="760,260,780,600" role="img" aria-label="Banjara Hills bathroom"></canvas><h3>Banjara Hills</h3><p>Honeyed travertine and brass, 110 sq ft</p></article>
+      <article class="rv" style="--d:.2s"><canvas class="shot tint-pale" data-crop="1000,230,600,480" role="img" aria-label="Gachibowli bathroom"></canvas><h3>Gachibowli</h3><p>Pale stone and clear glass, 70 sq ft</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="gut wrap">
+    <div>
+      <h2 class="nw rv">Start with<br class="d"> a free visit.</h2>
+      <p class="sub rv" style="--d:.06s">Tell us a little about your bathroom. We will call within one working day to fix a time.</p>
+      <div class="contact rv" style="--d:.1s"><div>+91 40 5550 0127</div><div>hello@ondabath.example</div></div>
+    </div>
+    <div class="rv" style="--d:.1s" id="formWrap">
+      <form id="visitForm" novalidate>
+        <label for="name">Your name<input id="name" name="name" autocomplete="name" required><span class="err" id="nameErr" role="alert"></span></label>
+        <label for="phone">Phone number<input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err" id="phoneErr" role="alert"></span></label>
+        <label for="size">Size of the bathroom
+          <select id="size" name="size"><option>Not sure</option><option>Under 50 sq ft</option><option>50 to 80 sq ft</option><option>80 to 120 sq ft</option><option>Over 120 sq ft</option></select></label>
+        <label for="note">Anything we should know? <small>(optional)</small><textarea id="note" name="note"></textarea></label>
+        <button class="send" type="submit">Ask for a free visit</button>
+      </form>
+    </div>
+  </div>
+  <footer>
+    <div class="gut wrap">
+      <div class="lf"><b>Onda</b><span>Onda Bath, Hyderabad</span></div>
+      <p>Demo site. The company, prices and contact details are invented, and the pictures are illustrations.</p>
+    </div>
+  </footer>
+</section>
+</main>
+
+<script>
+/* ===== Scene: six SVG layers drawn in one-point perspective, rasterised once ===== */
+const SceneKit=(function(){
+  const f=n=>Math.round(n*10)/10;
+  const P=a=>a.map(p=>f(p[0])+','+f(p[1])).join(' ');
+  const LT=x=>.3696*x, LB=x=>900-.5217*x;
+  const RT=x=>170-.3696*(x-1140), RB=x=>660+.5217*(x-1140);
+  const Lw=(x,t)=>[x,LT(x)+t*(LB(x)-LT(x))];
+  const Rw=(x,t)=>[x,RT(x)+t*(RB(x)-RT(x))];
+  const qL=(x1,t1,x2,t2)=>[Lw(x1,t1),Lw(x2,t1),Lw(x2,t2),Lw(x1,t2)];
+  const qR=(x1,t1,x2,t2)=>[Rw(x1,t1),Rw(x2,t1),Rw(x2,t2),Rw(x1,t2)];
+  const S={L:[[0,0],[460,170],[460,660],[0,900]],B:[[460,170],[1140,170],[1140,660],[460,660]],
+           R:[[1600,0],[1140,170],[1140,660],[1600,900]],C:[[0,0],[1600,0],[1140,170],[460,170]],
+           F:[[0,900],[1600,900],[1140,660],[460,660]]};
+  const poly=(pts,attrs)=>`<polygon points="${P(pts)}" ${attrs||''}/>`;
+  const flt=(id,freq,oct,seed,rgb,a,b)=>`<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="${oct}" seed="${seed}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 ${rgb[0]}  0 0 0 0 ${rgb[1]}  0 0 0 0 ${rgb[2]}  0 0 0 ${a} ${b}" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>`;
+  const vein=(id,freq,seed,rgb,tbl)=>`<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="4" seed="${seed}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 ${rgb[0]}  0 0 0 0 ${rgb[1]}  0 0 0 0 ${rgb[2]}  1 0 0 0 0" result="m"/><feComponentTransfer in="m" result="t"><feFuncA type="table" tableValues="${tbl}"/></feComponentTransfer><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>`;
+  const tbl=(n,w)=>{const a=Array(n).fill(0),c=(n-1)/2;w.forEach((v,i)=>{a[c+i-Math.floor(w.length/2)]=v});return a.join(' ')};
+  const T1=tbl(41,[.35,1,.35]);
+  const T2=tbl(61,[.5,1,.5]);
+  const grad=(id,x2,y2,stops)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"${s[2]!=null?` stop-opacity="${s[2]}"`:''}/>`).join('')}</linearGradient>`;
+  const rad=(id,stops,extra)=>`<radialGradient id="${id}" ${extra||'cx=".5" cy=".5" r=".5"'}>${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}" stop-opacity="${s[2]}"/>`).join('')}</radialGradient>`;
+
+  const DEFS=`<defs>
+${Object.keys(S).map(k=>`<clipPath id="c${k}"><polygon points="${P(S[k])}"/></clipPath>`).join('')}
+${flt('nConc','.022 .034',5,4,[.1,.1,.09],1.3,-.5)}
+${flt('nBig','.004 .007',3,6,[.08,.08,.07],1.1,-.42)}
+${flt('nConcL','.03 .045',4,9,[.92,.9,.84],1.4,-.68)}
+${flt('cloud','.011 .02',5,11,[.02,.09,.07],1.5,-.52)}
+${flt('cloudL','.014 .02',4,21,[.22,.55,.42],1.3,-.7)}
+${flt('trav','.004 .06',4,5,[.62,.5,.33],1.5,-.6)}
+${flt('plast','.01 .014',4,17,[.55,.44,.34],1.4,-.62)}
+${flt('oak','.45 .008',3,2,[.32,.18,.07],1.8,-.7)}
+${vein('vein','.0055 .011',7,[.88,.98,.92],T1)}
+${vein('vein2','.012 .02',19,[.82,.96,.88],T2)}
+<filter id="b4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b10" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="b24" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+${grad('gCeil0',0,1,[[0,'#b4b2aa'],[1,'#d4d1c8']])}
+${grad('gCeil5',0,1,[[0,'#6e5b45'],[.7,'#b9a27d'],[1,'#e8cf9c']])}
+${grad('gCeil2',0,1,[[0,'#dcd8ce'],[1,'#f3f0e8']])}
+${grad('gWall0B',0,1,[[0,'#8a8981'],[1,'#a29f95']])}
+${grad('gWall0L',1,0,[[0,'#74756d'],[1,'#8b8c83']])}
+${grad('gWall0R',1,0,[[0,'#a29f97'],[1,'#8a8880']])}
+${grad('gFloor0',0,1,[[0,'#8e8b83'],[1,'#a6a399']])}
+${grad('gGL',1,0,[[0,'#2a7054'],[.55,'#1a4d3b'],[1,'#0e3127']])}
+${grad('gGB',0,1,[[0,'#162f29'],[1,'#10231f']])}
+${grad('gFloor1',0,1,[[0,'#cdc2a8'],[1,'#e6dcc5']])}
+${grad('gPlaster',1,0,[[0,'#cdbda4'],[.6,'#e1d2ba'],[1,'#d9c8ae']])}
+${grad('gBrass',1,0,[[0,'#f3d98f'],[.5,'#b98a30'],[1,'#ecc56a']])}
+${grad('gBrassV',0,1,[[0,'#f3d98f'],[.5,'#b98a30'],[1,'#e2b95c']])}
+${grad('gWin',0,1,[[0,'#fffaf0'],[1,'#f6e7c6']])}
+${grad('gGlass',1,1,[[0,'#ffffff',.22],[.5,'#dff0e4',.08],[1,'#ffffff',.16]])}
+${grad('gBath',0,1,[[0,'#f0e4c9'],[.55,'#dccaa5'],[1,'#b9a37a']])}
+${grad('gBathIn',0,1,[[0,'#b4a07a'],[1,'#e6d7b8']])}
+${grad('gOak',0,1,[[0,'#c3945a'],[1,'#8c5f33']])}
+${grad('gOakTop',0,1,[[0,'#eadcbf'],[1,'#d3c19c']])}
+${grad('gMirror',1,1,[[0,'#f3e8cf'],[.55,'#a9b7a8'],[1,'#52665b']])}
+${rad('rGlow',[[0,'#fff3d2',.9],[1,'#fff3d2',0]])}
+${rad('rWarm',[[0,'#ffb55a',.55],[1,'#ffb55a',0]])}
+${rad('rWarm2',[[0,'#ffcf86',.7],[1,'#ffcf86',0]])}
+${rad('rGreen',[[0,'#d2f08a',.7],[1,'#d2f08a',0]])}
+${rad('rVig',[[.55,'#000',0],[1,'#000',.5]])}
+${rad('rFloorLight',[[0,'#fff1cf',.55],[1,'#fff1cf',0]])}
+<pattern id="flute" width="9" height="20" patternUnits="userSpaceOnUse"><linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient><rect width="9" height="20" fill="url(#fl)"/></pattern>
+</defs>`;
+
+  const win=()=>`<g>
+<ellipse cx="800" cy="410" rx="300" ry="330" fill="url(#rGlow)" opacity=".4"/>
+<path d="M696 570V330A104 104 0 0 1 904 330V570Z" fill="#f4f0e6"/>
+<path d="M711 562V330A89 89 0 0 1 889 330V562Z" fill="url(#gWin)"/>
+<path d="M800 241V562M711 468H889" stroke="#f1ede3" stroke-width="7"/>
+<rect x="682" y="562" width="236" height="14" rx="2" fill="#ebe7dc"/><rect x="682" y="576" width="236" height="6" fill="#000" opacity=".2" filter="url(#b4)"/></g>`;
+
+  const brick=(x,y,w,h)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#a69e87"/>`;
+    for(let r=0;r<h;r+=14){s+=`<line x1="${x}" y1="${y+r}" x2="${x+w}" y2="${y+r}" stroke="#6b6552" stroke-width="1.5" opacity=".6"/>`;
+      for(let c=(r/14%2)*14;c<w;c+=28){s+=`<line x1="${x+c}" y1="${y+r}" x2="${x+c}" y2="${y+r+14}" stroke="#6b6552" stroke-width="1.5" opacity=".6"/>`;}}
+    return s+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#4d4a3d" stroke-opacity=".5" stroke-width="2"/>`;};
+
+  const tileLines=()=>{let s='';
+    for(let i=-7;i<=7;i++){const xb=800+i*330;s+=`<line x1="800" y1="430" x2="${xb}" y2="900" />`;}
+    [1,.9,.8,.7,.6,.5].forEach(d=>{const y=430+230/d;s+=`<line x1="0" y1="${f(y)}" x2="1600" y2="${f(y)}"/>`;});
+    return `<g stroke="rgba(110,96,70,.3)" stroke-width="1.6" clip-path="url(#cF)">${s}</g>`;};
+
+  /* ---------- layer 0: stripped room ---------- */
+  function L0(){
+    const bag=(x,y,c)=>`<g><path d="M${x} ${y}l70 -6l8 78l-76 6z" fill="#e9e6df"/><path d="M${x+6} ${y+16}l60 -5l2 22l-60 5z" fill="${c}" opacity=".9"/><path d="M${x} ${y}l70 -6l-3 -9l-64 5z" fill="#cfcbc0"/></g>`;
+    return `<rect width="1600" height="900" fill="#74726b"/>
+${poly(S.C,'fill="url(#gCeil0)"')}${poly(S.B,'fill="url(#gWall0B)"')}${poly(S.L,'fill="url(#gWall0L)"')}${poly(S.R,'fill="url(#gWall0R)"')}${poly(S.F,'fill="url(#gFloor0)"')}
+${['C','B','L','R','F'].map(k=>poly(S[k],'fill="#000" filter="url(#nBig)" opacity=".5"')).join('')}
+${['C','B','L','R','F'].map(k=>poly(S[k],'fill="#000" filter="url(#nConc)" opacity=".4"')).join('')}
+${['B','L','R'].map(k=>poly(S[k],'fill="#000" filter="url(#nConcL)" opacity=".28"')).join('')}
+${brick(528,372,92,120)}${brick(960,414,76,96)}
+<g>${poly(qR(1186,.36,1296,.56),'fill="#a8a08a"')}${poly(qR(1186,.36,1296,.56),'fill="none" stroke="#4d4a3d" stroke-opacity=".5" stroke-width="2"')}${poly(qR(1330,.26,1400,.4),'fill="#b3ab94"')}${poly(qR(1250,.62,1340,.76),'fill="#9d957f"')}</g>
+<g stroke="#2a2a26" stroke-width="3" fill="none"><path d="M640 170C640 200 648 215 642 252"/><path d="M1010 170C1008 205 1030 226 1008 240C990 250 985 232 1004 228"/><path d="M1224 118C1222 160 1230 200 1226 236"/><path d="M1268 330C1262 352 1280 360 1272 388"/></g>
+<circle cx="642" cy="258" r="6" fill="#2a2a27"/>
+<g fill="#cfcabb" stroke="#555" stroke-width="2"><rect x="1046" y="516" width="30" height="10" rx="3"/><circle cx="1078" cy="521" r="7"/></g>
+<g stroke="rgba(0,0,0,.28)" stroke-width="2" fill="none"><path d="M470 700L640 760L700 800"/><path d="M900 690L980 740L1040 735"/></g>
+<ellipse cx="1240" cy="830" rx="150" ry="22" fill="#000" opacity=".28" filter="url(#b10)"/>
+<path d="M1150 740H1240L1230 832H1160Z" fill="#2b2b29"/><ellipse cx="1195" cy="740" rx="45" ry="9" fill="#171716"/><ellipse cx="1195" cy="741" rx="38" ry="6" fill="#3d3d39"/>
+${bag(1256,700,'#d1472f')}${bag(1318,716,'#e07a2f')}
+<path d="M1382 440L1346 900H1384L1426 450Z" fill="#c6c4bb"/><path d="M1478 456L1450 900H1488L1520 462Z" fill="#a9a79e"/>
+${[500,590,680,770].map((y,i)=>`<rect x="${1383+(y-440)*-.08}" y="${y}" width="105" height="9" fill="#b9b7ae" transform="rotate(2 1430 ${y})"/>`).join('')}
+<path d="M1296 568L1356 850" stroke="#e7c11e" stroke-width="15" stroke-linecap="round"/><path d="M1296 568L1356 850" stroke="#fff4a3" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M752 782l58 -14l5 12l-58 14z" fill="#36342f"/><path d="M806 770l16 -4l3 11l-16 4z" fill="#8a5a30"/>
+${win()}
+<ellipse cx="800" cy="800" rx="360" ry="80" fill="url(#rFloorLight)" opacity=".6"/>`;
+  }
+
+  /* ---------- layer 1: green marble + stone floor ---------- */
+  function L1(){
+    const marbleL=`<g clip-path="url(#cL)"><rect x="0" y="0" width="460" height="900" fill="url(#gGL)"/><g transform="skewY(20.28)"><rect x="-60" y="-300" width="600" height="1300" fill="#000" filter="url(#cloud)" opacity=".8"/><rect x="-60" y="-300" width="600" height="1300" fill="#000" filter="url(#cloudL)" opacity=".4"/><rect x="-60" y="-300" width="600" height="1300" fill="#000" filter="url(#vein)" opacity=".9"/><rect x="-60" y="-300" width="600" height="1300" fill="#000" filter="url(#vein2)" opacity=".5"/></g></g>`;
+    const marbleB=`<g clip-path="url(#cB)"><rect x="460" y="170" width="680" height="490" fill="url(#gGB)"/><rect x="460" y="170" width="680" height="490" fill="#000" filter="url(#cloudL)" opacity=".35"/><rect x="460" y="170" width="680" height="490" fill="#000" filter="url(#vein)" opacity=".8"/><rect x="460" y="170" width="680" height="490" fill="#000" filter="url(#vein2)" opacity=".45"/></g>`;
+    const niche=poly(qL(110,.5,390,.68),'fill="#070a09"');
+    return `${marbleB}${marbleL}${niche}
+${poly(S.L,'fill="url(#rGlow)" opacity=".0"')}
+<g clip-path="url(#cL)"><rect width="460" height="900" fill="url(#rWarm2)" opacity="0"/></g>
+${poly(S.F,'fill="url(#gFloor1)"')}<g clip-path="url(#cF)"><rect x="0" y="650" width="1600" height="260" fill="#000" filter="url(#trav)" opacity=".5"/></g>${tileLines()}
+<ellipse cx="800" cy="790" rx="420" ry="95" fill="url(#rFloorLight)" opacity=".8"/>
+<g clip-path="url(#cB)"><rect x="460" y="170" width="680" height="490" fill="url(#rVig)" opacity=".7"/></g>
+${win()}
+<path d="M460 660H1140" stroke="rgba(0,0,0,.35)" stroke-width="3" filter="url(#b4)"/>`;
+  }
+
+  /* ---------- layer 2: shower, plaster wall, ceiling, lit niche ---------- */
+  function L2(){
+    const nic=qL(110,.5,390,.68);
+    let bottles='';
+    [[150,.64,16,.115,'#7a6a4a'],[185,.64,14,.09,'#cfc8b0'],[222,.64,18,.13,'#3b3a30'],[262,.64,14,.1,'#bfb596'],[300,.64,16,.12,'#51503f']].forEach(b=>{
+      const base=Lw(b[0],b[1]);const hh=(LB(b[0])-LT(b[0]))*b[3];
+      bottles+=`<rect x="${f(base[0])}" y="${f(base[1]-hh)}" width="${b[2]}" height="${f(hh)}" rx="3" fill="${b[4]}"/><rect x="${f(base[0]+b[2]*.2)}" y="${f(base[1]-hh)}" width="${f(b[2]*.25)}" height="${f(hh)}" fill="#fff" opacity=".18"/>`;});
+    const leaves=[...Array(7)].map((_,i)=>{const p=Lw(130+i*42,.56);return `<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="26" ry="9" fill="#3f7f34" opacity=".75" transform="rotate(${-50+i*18} ${f(p[0])} ${f(p[1])})"/>`}).join('');
+    const gl={a:[430,300],b:[694,292],c:[704,770],d:[420,786]};
+    const G=`${gl.a} ${gl.b} ${gl.c} ${gl.d}`;
+    return `${poly(S.C,'fill="url(#gCeil2)"')}
+${poly(S.R,'fill="url(#gPlaster)"')}<g clip-path="url(#cR)"><rect x="1140" y="0" width="460" height="900" fill="#000" filter="url(#plast)" opacity=".18"/><rect x="1140" y="0" width="460" height="900" fill="url(#rWarm2)" opacity=".18"/></g>
+<path d="M1140 170V660" stroke="rgba(0,0,0,.2)" stroke-width="4" filter="url(#b4)"/>
+${poly(nic,'fill="#0a0e0c"')}
+${poly(qL(112,.52,388,.66),'fill="#27472b"')}
+<g clip-path="url(#cL)">${poly(qL(112,.52,388,.66),'fill="url(#rGreen)" opacity=".5"')}${leaves}</g>
+${bottles}
+${poly(qL(110,.505,390,.52),'fill="#e5f4a8"')}
+<path d="${P([Lw(110,.5)]).replace(/^/,'M')} L${P([Lw(390,.5)])} L${P([Lw(390,.68)])} L${P([Lw(110,.68)])} Z" fill="none" stroke="#bda159" stroke-width="3"/>
+<ellipse cx="250" cy="500" rx="190" ry="90" fill="url(#rGreen)" opacity=".3" filter="url(#b24)"/>
+<path d="M200 110Q262 138 332 202" stroke="url(#gBrass)" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="205" cy="112" rx="14" ry="8" fill="url(#gBrass)"/>
+<ellipse cx="384" cy="213" rx="100" ry="14" fill="url(#gBrass)"/><ellipse cx="384" cy="208" rx="92" ry="9" fill="#f6dd96"/>
+<ellipse cx="384" cy="330" rx="130" ry="26" fill="#fff" opacity=".05"/>
+<polygon points="${G}" fill="#000" opacity=".16" transform="translate(16 12)" filter="url(#b10)"/>
+<polygon points="${G}" fill="url(#gGlass)"/><polygon points="${G}" fill="url(#flute)"/>
+<polygon points="${G}" fill="none" stroke="url(#gBrass)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M470 296L560 292L470 780Z" fill="#fff" opacity=".05"/>
+<path d="M694 292V340" stroke="url(#gBrass)" stroke-width="5"/>
+<rect x="676" y="520" width="9" height="86" rx="4" fill="url(#gBrassV)"/>`;
+  }
+
+  /* ---------- layer 3: travertine bath ---------- */
+  function L3(){
+    return `<ellipse cx="925" cy="745" rx="270" ry="40" fill="#000" opacity=".3" filter="url(#b10)"/>
+<path d="M742 655C742 725 790 758 925 758C1060 758 1108 725 1108 655Z" fill="url(#gBath)"/>
+<path d="M742 655C742 725 790 758 925 758C1060 758 1108 725 1108 655Z" fill="#000" filter="url(#trav)" opacity=".28" clip-path="url(#cF)" style="display:none"/>
+<ellipse cx="925" cy="655" rx="183" ry="46" fill="#f2e7cd"/>
+<ellipse cx="925" cy="658" rx="162" ry="36" fill="url(#gBathIn)"/>
+<path d="M776 656C800 640 860 632 925 632" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+<path d="M752 690C760 725 800 748 880 754" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>
+<ellipse cx="925" cy="622" rx="140" ry="12" fill="url(#rGlow)" opacity=".35"/>`;
+  }
+
+  /* ---------- layer 4: oak vanity, basins, brass tap, mirrors, sconces ---------- */
+  function L4(){
+    const V=qR(1170,.6,1470,.76);
+    const top=[Rw(1160,.585),Rw(1480,.585),Rw(1480,.605),Rw(1160,.605)];
+    let flutes='';
+    for(let x=1176;x<1470;x+=13){const a=Rw(x,.605),b=Rw(x,.76);flutes+=`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;}
+    const basin=x=>{const y=Rw(x,.585)[1];return `<ellipse cx="${x}" cy="${f(y+3)}" rx="46" ry="11" fill="#000" opacity=".25" filter="url(#b4)"/>
+<path d="M${x-44} ${f(y-14)}C${x-44} ${f(y+28)} ${x+44} ${f(y+28)} ${x+44} ${f(y-14)}Z" fill="#e0d2b5"/>
+<ellipse cx="${x}" cy="${f(y-14)}" rx="44" ry="12" fill="#efe4cb"/><ellipse cx="${x}" cy="${f(y-13)}" rx="35" ry="8" fill="#b9a780"/>
+<path d="M${x-30} ${f(y-6)}C${x-20} ${f(y+14)} ${x-6} ${f(y+18)} ${x+4} ${f(y+18)}" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>`};
+    const tap=x=>{const y=Rw(x,.585)[1];return `<rect x="${x-5}" y="${f(y-84)}" width="10" height="36" fill="url(#gBrass)"/><path d="M${x} ${f(y-72)}h24a8 8 0 0 1 8 8v12" stroke="url(#gBrass)" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${f(y-84)}" r="8" fill="url(#gBrass)"/>`};
+    const mir=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx+7}" ry="${ry+7}" fill="#000" opacity=".25" filter="url(#b4)" transform="translate(4 6)"/>
+<ellipse cx="${cx}" cy="${cy}" rx="${rx+5}" ry="${ry+5}" fill="url(#gBrass)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#gMirror)"/>
+<path d="M${cx-rx*.55} ${cy-ry*.5}Q${cx-rx*.2} ${cy-ry*.9} ${cx+rx*.3} ${cy-ry*.8}" stroke="#fff" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>`;
+    const sconce=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="70" ry="70" fill="url(#rWarm2)" opacity=".7"/><rect x="${x-9}" y="${y-26}" width="18" height="44" rx="6" fill="url(#gBrass)"/><rect x="${x-5}" y="${y-22}" width="10" height="36" rx="4" fill="#fff0c0"/><rect x="${x-14}" y="${y+10}" width="28" height="7" rx="3" fill="url(#gBrass)"/>`;
+    return `${mir(1262,372,38,56)}${mir(1366,354,50,70)}
+${sconce(1440,338)}${sconce(1204,386)}
+<polygon points="${P(V)}" fill="#000" opacity=".3" transform="translate(0 16)" filter="url(#b10)"/>
+<polygon points="${P(V)}" fill="url(#gOak)"/><polygon points="${P(V)}" fill="#000" filter="url(#oak)" opacity=".45"/>
+<g stroke="#4a2c12" stroke-width="2.4" opacity=".5">${flutes}</g><g stroke="#e8b97a" stroke-width="1.4" opacity=".28" transform="translate(4 0)">${flutes}</g>
+<polygon points="${P(top)}" fill="url(#gOakTop)"/>
+${basin(1250)}${basin(1368)}${tap(1250)}${tap(1368)}
+<g><path d="M742 700V535" stroke="url(#gBrassV)" stroke-width="9" stroke-linecap="round"/><path d="M742 535C742 510 770 500 790 515" stroke="url(#gBrassV)" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="742" cy="705" r="13" fill="url(#gBrass)"/><circle cx="742" cy="665" r="7" fill="url(#gBrass)"/></g>`;
+  }
+
+  /* ---------- layer 5: plant, stool, rug, towels, pendant, cove light, warm grade ---------- */
+  function L5(){
+    const leaf=(a,l)=>`<path d="M0 0C${l*.3} ${-l*.22} ${l*.75} ${-l*.18} ${l} 0C${l*.75} ${l*.18} ${l*.3} ${l*.22} 0 0Z" transform="rotate(${a}) " fill="#335f2d"/>`;
+    const plant=`<g transform="translate(1215 712) scale(.82)"><ellipse cx="0" cy="62" rx="46" ry="10" fill="#000" opacity=".3" filter="url(#b4)"/>
+${[-80,-62,-45,-28,-12,6,24,42,60].map((a,i)=>`<g transform="rotate(${a-90+0} 0 0) scale(1 1)"><g transform="translate(0 0)">${leaf(0,100+((i*37)%40))}</g></g>`).join('')}
+<path d="M-34 10H34L28 62Q0 72 -28 62Z" fill="#b5683f"/><ellipse cx="0" cy="10" rx="34" ry="8" fill="#8f4d2c"/></g>`;
+    const stool=`<g transform="translate(60 20)"><ellipse cx="1066" cy="790" rx="46" ry="9" fill="#000" opacity=".3" filter="url(#b4)"/><path d="M968 720L978 772M1044 720L1034 772" stroke="#9a6a3b" stroke-width="7"/><ellipse cx="1006" cy="718" rx="42" ry="10" fill="#d1a56e"/><ellipse cx="1006" cy="722" rx="42" ry="10" fill="#a8763e" opacity=".5"/><rect x="999" y="696" width="14" height="22" rx="3" fill="#f0e6d0"/><ellipse cx="1006" cy="684" rx="10" ry="16" fill="url(#rWarm2)" opacity=".9"/><ellipse cx="1006" cy="696" rx="3" ry="5" fill="#ffd27a"/></g>`;
+    const rug=`<polygon points="590,812 870,812 930,878 520,878" fill="#e6dcc6"/>${[0,1,2,3,4,5].map(i=>{const t=i/5;const y=812+t*66;return `<line x1="${590-70*t}" y1="${y}" x2="${870+60*t}" y2="${y}" stroke="#8b8067" stroke-width="${2+t*2}" opacity=".55"/>`}).join('')}`;
+    const tr=[Rw(1496,.34),Rw(1496,.78)],tr2=[Rw(1552,.34),Rw(1552,.78)];
+    let rungs='';[.4,.5,.6,.7].forEach(t=>{const a=Rw(1496,t),b=Rw(1552,t);rungs+=`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`});
+    const towel=(t1,t2)=>poly([Rw(1502,t1),Rw(1548,t1),Rw(1548,t2),Rw(1502,t2)],'fill="#efe6d3"');
+    const rail=`<g stroke="url(#gBrassV)" stroke-width="6" stroke-linecap="round"><line x1="${f(tr[0][0])}" y1="${f(tr[0][1])}" x2="${f(tr[1][0])}" y2="${f(tr[1][1])}"/><line x1="${f(tr2[0][0])}" y1="${f(tr2[0][1])}" x2="${f(tr2[1][0])}" y2="${f(tr2[1][1])}"/></g><g stroke="#c9a04a" stroke-width="5">${rungs}</g>${towel(.4,.56)}${towel(.5,.66)}`;
+    const pend=`<g><line x1="748" y1="170" x2="748" y2="290" stroke="#2a2418" stroke-width="2"/><ellipse cx="748" cy="342" rx="120" ry="120" fill="url(#rWarm2)" opacity=".75"/><path d="M718 322A30 30 0 0 1 778 322Z" fill="url(#gBrass)"/><rect x="716" y="320" width="64" height="6" fill="#b88a30"/><ellipse cx="748" cy="330" rx="14" ry="6" fill="#fff0b8"/></g>`;
+    const cove=`<g fill="none" stroke-linecap="round"><path d="M0 0L460 170H1140L1600 0" stroke="#ffcf7a" stroke-width="18" opacity=".5" filter="url(#b10)"/><path d="M0 4L460 174H1140L1600 4" stroke="#fff0c2" stroke-width="5" opacity=".9"/></g>`;
+    return `${poly(S.C,'fill="url(#gCeil5)"')}
+${rug}${plant}${stool}${rail}${pend}${cove}
+<ellipse cx="1180" cy="500" rx="640" ry="460" fill="url(#rWarm)" opacity=".34"/>
+<ellipse cx="760" cy="760" rx="460" ry="120" fill="url(#rWarm2)" opacity=".35"/>
+<rect width="1600" height="900" fill="url(#rVig)" opacity=".5"/>`;
+  }
+
+  function svgFor(k){
+    const body=[L0,L1,L2,L3,L4,L5][k]();
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">${DEFS}${body}</svg>`;
+  }
+  return {svgFor};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- content for the six stages ---------- */
+const STAGES=[
+ {wk:'Week 0',name:'Bare room',tag:'Week 0: bare room',h:'A stripped room|on Monday.|A long bath|in five weeks.',p:'We design, build and finish bathrooms in Hyderabad. Scroll to watch one come together.'},
+ {wk:'Week 1',name:'Stone',tag:'Week 1: stone',h:'Green marble,|floor to ceiling.',p:'Every slab is laid out dry first, so the veins line up from one wall to the next.'},
+ {wk:'Week 2',name:'Shower',tag:'Week 2: shower',h:'A walk-in|shower behind|fluted glass.',p:'A sloped stone floor, a brass rain head and a lit shelf, all set in one week.'},
+ {wk:'Week 3',name:'Bath',tag:'Week 3: bath',h:'A stone bath|under the window.',p:'Carved from solid travertine, lifted in by four people and set level to the millimetre.'},
+ {wk:'Week 4',name:'Vanity',tag:'Week 4: vanity',h:'Oak, travertine|and two|lit mirrors.',p:'A fluted oak vanity with twin basins, built in our workshop to fit the wall.'},
+ {wk:'Week 5',name:'Finished',tag:'Week 5: finished',h:'Towels warm.|Lights low.',p:'Sealed, cleaned and handed over on the date we give you at the start.',cta:true}
+];
+const N=STAGES.length;
+const stack=$('#stack'), index=$('#index'), dots=$('#dots');
+STAGES.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='stage';d.dataset.i=i;
+  const T=i===0?'h1':'p';
+  d.innerHTML=`<div class="tag">${s.tag}</div><${T} class="hl">${s.h.replace(/\|/g,' <br class="d">')}</${T}><p class="sub">${s.p}</p>${s.cta?'<a class="cta" href="#visit" data-go="visit">Ask for a free visit</a>':''}`;
+  stack.appendChild(d);
+  const li=document.createElement('li');
+  li.innerHTML=`<button type="button" aria-label="Go to ${s.tag}"><small>${s.wk}</small><span>${s.name}</span></button>`;
+  li.firstChild.addEventListener('click',()=>goStage(i));
+  index.appendChild(li);
+  const dd=document.createElement('i');dd.innerHTML='<b></b>';dots.appendChild(dd);
+});
+const stageEls=$$('.stage',stack), idxBtns=$$('button',index), dotBars=$$('b',dots);
+stageEls[0].style.opacity=1; /* first frame is complete before any script work finishes */
+
+/* ---------- canvases (one per layer, filled once) ---------- */
+const scene=$('#scene');
+const cv=[];
+for(let k=0;k<N;k++){const c=document.createElement('canvas');c.className='l'+k;c.setAttribute('aria-hidden','true');if(k>0)c.style.opacity=0;scene.appendChild(c);cv.push(c);}
+const ready=Array(N).fill(false);
+let W=1600;
+(function pickSize(){
+  const big=Math.max(innerWidth,innerHeight*16/9)*Math.min(devicePixelRatio||1,1.5);
+  W=big>1500?1920:big>1000?1440:1100;
+  const mem=navigator.deviceMemory; if(mem&&mem<=2)W=Math.min(W,1100);
+})();
+const H=Math.round(W*9/16);
+let finalCv=null;
+
+function raster(svg){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{try{res(img)}catch(e){rej(e)}};
+    img.onerror=()=>rej(new Error('svg load failed'));
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  });
+}
+const tick=()=>new Promise(r=>setTimeout(r,16));
+async function buildLayers(){
+  for(let k=0;k<N;k++){
+    try{
+      const img=await raster(SceneKit.svgFor(k));
+      const c=cv[k];c.width=W;c.height=H;
+      c.getContext('2d').drawImage(img,0,0,W,H);
+      ready[k]=true;
+      if(k===0)requestAnimationFrame(()=>c.classList.add('ready'));
+    }catch(e){ if(window.console)console.warn('layer',k,e); }
+    await tick();
+  }
+  try{
+    finalCv=document.createElement('canvas');finalCv.width=W;finalCv.height=H;
+    const g=finalCv.getContext('2d');
+    for(let k=0;k<N;k++) if(ready[k]) g.drawImage(cv[k],0,0);
+    drawCards();
+  }catch(e){}
+}
+
+/* ---------- picture cards cropped from the finished scene ---------- */
+function drawCards(){
+  if(!finalCv)return;
+  const k=W/1600, dpr=Math.min(devicePixelRatio||1,2);
+  $$('canvas.shot[data-crop]').forEach(c=>{
+    const [sx,sy,sw,sh]=c.dataset.crop.split(',').map(Number);
+    const cssW=c.clientWidth||c.getBoundingClientRect().width||300;
+    const w=Math.round(Math.min(cssW*dpr,sw*k)), h=Math.round(w*sh/sw);
+    c.width=w;c.height=h;
+    c.getContext('2d').drawImage(finalCv,sx*k,sy*k,sw*k,sh*k,0,0,w,h);
+  });
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{measure();drawCards();onScroll();},200)},{passive:true});
+
+/* ---------- scroll-driven hero ---------- */
+const hero=$('#hero'), nav=$('#nav'), dim=$('#dim');
+let heroTop=0, range=1, navH=64;
+function measure(){
+  const r=hero.getBoundingClientRect();
+  heroTop=r.top+scrollY; range=Math.max(1,hero.offsetHeight-innerHeight); navH=nav.offsetHeight||64;
+}
+/* dwell on each stage, then glide to the next: eased in the middle 40% of each step */
+const ease=t=>t*t*(3-2*t);
+function stageValue(x){
+  x=clamp(x,0,N-1);
+  const i=Math.min(Math.floor(x),N-2), f=x-i;
+  const e=f<.28?0:f>.72?1:ease((f-.28)/.44);
+  return i+e;
+}
+let target=0, cur=0, raf=0, lastT=0;
+function onScroll(){
+  const p=clamp((scrollY-heroTop)/range,0,1);
+  target=stageValue(p*(N-1));
+  const hb=hero.getBoundingClientRect().bottom;
+  nav.classList.toggle('solid',hb<=navH+1);
+  if(!raf){lastT=performance.now();raf=requestAnimationFrame(frame);}
+}
+function frame(t){
+  raf=0;
+  const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  const d=target-cur;
+  if(reduce||Math.abs(d)<.0008)cur=target; else cur+=d*(1-Math.exp(-dt*7.5));
+  render(cur);
+  if(cur!==target)raf=requestAnimationFrame(frame);
+}
+let lastActive=-1;
+function render(s){
+  for(let k=1;k<N;k++){const o=clamp(s-(k-1),0,1);const v=o<=.001?0:o>=.999?1:+o.toFixed(3);if(cv[k]._o!==v){cv[k]._o=v;cv[k].style.opacity=v;}}
+  for(let i=0;i<N;i++){
+    const d=s-i, a=Math.abs(d);
+    const o=clamp(1-(a-.16)/.24,0,1);
+    const el=stageEls[i];
+    el.style.opacity=o.toFixed(3);
+    el.style.transform=`translate3d(0,${((-d)*46).toFixed(1)}px,0)`;
+    el.style.visibility=o<.01?'hidden':'visible';
+    el.style.pointerEvents=o>.6?'auto':'none';
+    el.setAttribute('aria-hidden',o<.5?'true':'false');
+  }
+  const act=Math.round(s);
+  if(act!==lastActive){lastActive=act;idxBtns.forEach((b,i)=>{b.classList.toggle('on',i===act);b.setAttribute('aria-current',i===act?'step':'false');});}
+  dotBars.forEach((b,i)=>{b.style.width=(clamp(s-i+1,0,1)*100).toFixed(1)+'%'});
+  const p=s/(N-1);
+  scene.style.transform=`scale(${(1+.07*p).toFixed(4)}) translate3d(0,0,0)`;
+  dim.style.opacity=clamp((s-3.9),0,1).toFixed(3);
+}
+function goStage(i){
+  const top=heroTop+range*(i/(N-1));
+  scrollTo({top,behavior:reduce?'auto':'smooth'});
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- anchors ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]');if(!a)return;
+  const id=a.dataset.go, el=id==='top'?null:document.getElementById(id);
+  e.preventDefault();
+  if(!el){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
+  const y=el.getBoundingClientRect().top+scrollY-(id==='visit'?0:56);
+  scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+});
+
+/* ---------- reveal on scroll ---------- */
+const rvs=$$('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.01});
+  rvs.forEach(el=>io.observe(el));
+  setTimeout(()=>{rvs.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');});},300);
+}else rvs.forEach(el=>el.classList.add('in'));
+
+/* ---------- form (demo: nothing is sent) ---------- */
+const form=$('#visitForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#name'),phone=$('#phone');
+  let ok=true;
+  const set=(inp,errId,msg)=>{$(errId).textContent=msg;inp.setAttribute('aria-invalid',msg?'true':'false');if(msg)ok=false;};
+  set(name,'#nameErr',name.value.trim()?'':'Please tell us your name.');
+  const digits=phone.value.replace(/\D/g,'');
+  set(phone,'#phoneErr',digits.length>=8&&digits.length<=15?'':'Enter a phone number we can call, with 8 to 15 digits.');
+  if(!ok){(name.value.trim()?phone:name).focus();return;}
+  const first=name.value.trim().split(/\s+/)[0].replace(/[<>&"]/g,'');
+  const box=$('#formWrap');
+  box.innerHTML='';
+  const t=document.createElement('div');t.className='thanks';t.setAttribute('role','status');
+  t.innerHTML=`<h3>Thank you, ${first}.</h3><p>We will call within one working day to fix a time for your free visit.</p><small>This is a demo form. Nothing was sent.</small>`;
+  box.appendChild(t);
+});
+[ '#name','#phone' ].forEach(s=>$(s).addEventListener('input',e=>{if(e.target.value){e.target.setAttribute('aria-invalid','false');$(s+'Err').textContent='';}}));
+
+/* ---------- boot ---------- */
+measure();onScroll();render(cur);
+buildLayers().then(()=>{measure();onScroll();});
+addEventListener('load',()=>{measure();onScroll();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();drawCards();onScroll();});
+})();
+
+</script>
+
+</body></html>
